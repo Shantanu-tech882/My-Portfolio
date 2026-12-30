@@ -1,0 +1,250 @@
+/* Non-intercepting cues live inside the actual scene hit regions. */
+.seasonal .scene-cue {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgb(10 25 41 / 0.84);
+  color: #fff1d2;
+  border: 1px solid #f4d69e;
+  box-shadow: 0 2px 8px #06152738;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.canopy .scene-cue {
+  left: 48%;
+  top: 38%;
+}
+.river .scene-cue {
+  left: 90.8%;
+  top: 33%;
+}
+.branch-end .scene-cue {
+  left: 34%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff1d2;
+  background: #705633;
+}
+.scene-cue::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1px solid #ffe7bd;
+  border-radius: inherit;
+  opacity: 0.65;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ready .scene-cue::after {
+    animation: cue-ring 2.1s ease-out 0.7s 2;
+  }
+  .ready .river .scene-cue::after {
+    animation-delay: 1.6s;
+  }
+  .ready .twig::after {
+    animation-delay: 1.05s;
+  }
+}
+@keyframes cue-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.seasonal[data-tree-used] :is(.canopy, .branch-end) .scene-cue,
+.seasonal[data-river-used] .river .scene-cue,
+.seasonal button:focus-visible .scene-cue {
+  opacity: 0;
+}
+.seasonal button:focus-visible::after {
+  line-height: 1.4;
+  max-width: 80%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .seasonal .scene-cue:not(.twig) {
+    width: 23px;
+    height: 23px;
+  }
+  .seasonal .canopy:focus-visible::after {
+    top: 18%;
+    right: 6%;
+    max-width: 85%;
+  }
+  .seasonal .river:focus-visible::after {
+    right: 6%;
+    top: 18%;
+    max-width: 48vw;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .seasonal button:hover .scene-cue {
+    background: #152b44;
+    border-color: #fff;
+  }
+}
+
+/* Increase the visible distinction between the two actions and the scenery. */
+.hero-actions .secondary:not(:hover) {
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+:root[data-theme='night'] .hero-actions .secondary:not(:hover) {
+  background: rgb(39 58 80 / 0.76);
+}
+.socials {
+  gap: 4px;
+}
+.socials a {
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+.socials a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.socials svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
+}
+.hero-base .socials,
+.endline .socials {
+  margin-inline-start: -10px;
+}
+.hero-base .location {
+  min-width: 0;
+}
+@media (max-width: 740px) {
+  .socials {
+    gap: 0;
+  }
+  .socials svg {
+    width: 21px;
+    height: 21px;
+  }
+  .endline .socials {
+    margin-right: 0;
+  }
+  .hero-base .location {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0;
+    max-width: calc(100% - 126px);
+  }
+}
+@media (max-width: 380px) {
+  .hero-base .location svg {
+    display: none;
+  }
+}
+#services .project-action {
+  margin-top: 32px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 22px;
+  text-align: center;
+  gap: 13px;
+}
+.project-action svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.address .copy-email {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 29%, transparent);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.copy-email svg {
+  width: 19px;
+  height: 19px;
+}
+.address .copy-email:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.address small[role='status'] {
+  margin-top: 4px;
+  color: var(--ink);
+}
+.address a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.address a svg {
+  flex: none;
+}
+.address [data-ink] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Keep the viewer's existing sheet animation and dialog controls independent. */
+.folio-bar {
+  justify-content: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.folio-bar .folio-expand {
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 99px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 17px;
+  line-height: 1.45;
+  transition: background 0.22s;
+}
+.folio-expand svg {
+  flex: none;
+}
+.folio-bar .folio-expand:is(:hover, :focus-visible) {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--ink) 85%, var(--gold));
+}
+.folio-bar .folio-controls {
+  gap: 10px;
+}
+.folio-controls span {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .folio-bar {
+    gap: 10px;
+  }
+  .folio-bar .folio-expand {
+    padding-inline: 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .folio-bar .folio-controls {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .folio-bar .folio-expand {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .folio-bar {
+    column-gap: 6px;
+  }
+}

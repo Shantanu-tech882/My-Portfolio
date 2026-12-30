@@ -1,0 +1,605 @@
+.beyond .trail-invite {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 14px;
+  color: #fff;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 7px #03182c;
+}
+dialog.valley {
+  --gilt: #ffdc9b;
+  --valley-panel: #10252ed9;
+  --edge: clamp(18px, 3vw, 54px);
+  --safeT: max(20px, env(safe-area-inset-top));
+  --safeB: max(22px, env(safe-area-inset-bottom));
+  font:
+    500 15px/1.42 Manrope,
+    sans-serif;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+.valley [hidden] {
+  display: none !important;
+}
+.valley-view,
+.valley-view canvas,
+.valley-view:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+dialog.valley[data-paused='true'] {
+  touch-action: pan-y;
+}
+.valley-view {
+  outline: 0;
+  touch-action: none;
+}
+.valley-view canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.valley-view canvas:active {
+  cursor: grabbing;
+}
+.valley-view:after {
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(180deg, #0611209e, transparent 22%, transparent 76%, #041422b3);
+}
+.valley-top,
+.valley-controls,
+.valley-title,
+.valley-status,
+.valley-keys,
+.valley-heading,
+.valley-prompt button,
+.valley .icon,
+.guide-actions,
+.guide-actions button,
+.touch-run {
+  display: flex;
+  align-items: center;
+}
+.valley-top,
+.valley-controls {
+  position: absolute;
+  left: max(var(--edge), env(safe-area-inset-left));
+  right: max(var(--edge), env(safe-area-inset-right));
+  gap: 10px;
+  pointer-events: none;
+}
+.valley-top {
+  top: var(--safeT);
+}
+.valley-title,
+.valley-status {
+  margin-right: auto;
+  gap: 14px;
+  text-shadow: 0 1px 7px #0516279e;
+}
+.valley-title > svg {
+  width: 39px;
+  height: 39px;
+  color: var(--gilt);
+  stroke-width: 1.42;
+  filter: drop-shadow(0 1px 4px #08213263);
+}
+.valley-title h2 {
+  font-weight: 670;
+  letter-spacing: -0.04em;
+  font-size: clamp(18px, 1.9vw, 26px);
+}
+.valley-title small,
+.valley-label,
+.valley-guide small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.154em;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+.valley .icon,
+.valley-mode {
+  justify-content: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff47;
+  background: #0b202e94;
+  color: #fff;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+}
+.valley .icon svg {
+  width: 20px;
+  height: 20px;
+}
+.valley .icon[aria-pressed='true'] {
+  background: var(--gilt);
+  color: #132432;
+}
+@media (hover: hover) {
+  .valley .icon:hover,
+  .valley .guide-actions button:hover,
+  .valley-prompt button:hover {
+    background: #fff6e7;
+    color: #091928;
+  }
+}
+.valley-nav,
+.valley-prompt,
+.trail-marker {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.valley-nav {
+  top: var(--safeT);
+  margin-top: 2px;
+}
+.valley-heading {
+  padding: 8px 18px 8px 9px;
+  font-size: 13px;
+  gap: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+  background: #091d29ac;
+  border: 1px solid #ffffff40;
+  border-radius: 60px;
+  backdrop-filter: blur(10px);
+}
+.valley-heading small {
+  font-weight: 720;
+  color: var(--gilt);
+  font-size: 12px;
+}
+.valley-bearing {
+  display: grid;
+  place-items: center;
+  color: var(--gilt);
+  border: 1px solid #ffdb909c;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+.valley-bearing svg {
+  width: 17px;
+}
+.valley .trail-marker {
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 4px #131e2ca1);
+}
+.trail-marker span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: #292a33a3;
+  border: 1px solid var(--gilt);
+  outline: 1px solid #fff9;
+  outline-offset: 3px;
+  transform: rotate(45deg);
+}
+.trail-marker span:after {
+  content: '';
+  display: block;
+  inset: 4px;
+  position: absolute;
+  background: var(--gilt);
+}
+.trail-marker[data-side='left']:before,
+.trail-marker[data-side='right']:before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 2px;
+  border-right: 7px solid var(--gilt);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.trail-marker[data-side='right']:before {
+  left: 29px;
+  transform: rotate(180deg);
+}
+.valley-controls {
+  bottom: var(--safeB);
+  justify-content: space-between;
+}
+.valley-mode {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--gilt);
+}
+.valley-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 0;
+  color: var(--gilt);
+}
+.valley-label b {
+  color: white;
+  font-size: 10px;
+  letter-spacing: 0.045em;
+  font-weight: 700;
+  text-transform: none;
+}
+.valley-tip {
+  margin-top: 3px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.valley-keys {
+  font-size: 12px;
+  gap: 9px;
+  font-weight: 610;
+  text-shadow: 0 1px 3px #001625;
+}
+.valley kbd {
+  font:
+    700 12px Manrope,
+    sans-serif;
+  display: inline-block;
+  border: 1px solid #ffffff66;
+  color: white;
+  background: #0c223492;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-left: 9px;
+}
+.valley-drag {
+  border-left: 1px solid #fff6;
+  padding-left: 16px;
+  margin: 0 6px;
+}
+.valley-prompt {
+  bottom: max(14%, 96px);
+}
+.valley-prompt button,
+.valley-message button {
+  pointer-events: auto;
+  background: #112431f0;
+  box-shadow: 0 8px 30px #07172930;
+  border: 1px solid #f6d49f99;
+  gap: 7px;
+  white-space: nowrap;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 15px;
+  min-height: 48px;
+  font-weight: 680;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.valley-prompt kbd {
+  margin: 0 1px;
+  background: var(--gilt);
+  color: #102437;
+}
+.valley-prompt svg,
+.guide-actions svg {
+  width: 18px;
+  height: 18px;
+}
+.valley-message {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  background: var(--valley-panel);
+  border-radius: 22px;
+  padding: 17px 26px;
+  max-width: 90vw;
+  text-align: center;
+  width: max-content;
+}
+.valley-message button {
+  margin-top: 10px;
+}
+.valley-loading {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #ffebbf;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: trail-spin 0.84s linear infinite;
+  margin-right: 8px;
+}
+@keyframes trail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.guide-scrim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 17px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: #03192975;
+  backdrop-filter: blur(9px);
+}
+.valley-guide {
+  border-radius: 23px;
+  width: min(100%, 478px);
+  padding: clamp(20px, 4vw, 35px);
+  color: #fff;
+  background: #0c2130f5;
+  border: 1px solid #ffffff29;
+  font-size: 14px;
+  line-height: 1.54;
+  box-shadow: 0 12px 60px #08162755;
+}
+.valley-guide h3 {
+  font:
+    italic 480 39px/1 Newsreader,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 14px 0;
+}
+.valley-guide small,
+.valley-guide dt {
+  color: var(--gilt);
+}
+.valley-guide p {
+  color: #e0eaf0;
+}
+.valley-guide ol {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  margin: 16px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.valley-guide li:before {
+  content: '';
+  display: inline-block;
+  vertical-align: 1px;
+  border: 1px solid var(--gilt);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  margin-right: 7px;
+}
+.valley-guide li[data-visited='true']:before {
+  background: var(--gilt);
+}
+.valley-guide dl {
+  margin: 12px 0;
+  padding: 12px 0;
+  border-block: 1px solid #fff3;
+}
+.valley-guide dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  line-height: 2;
+}
+.guide-actions {
+  gap: 13px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.guide-actions button {
+  border: 1px solid #ffffff45;
+  border-radius: 50px;
+  font-size: 14px;
+  gap: 8px;
+  padding: 10px 17px;
+}
+.guide-actions button:first-child {
+  background: var(--gilt);
+  color: #0a1c29;
+  font-weight: 730;
+}
+.touch-drive {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.game-pad,
+.touch-run {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(var(--safeB) + 60px);
+}
+.game-pad {
+  left: var(--edge);
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: #0c24344f;
+  border: 1px solid #ffffff91;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+.game-pad span {
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  border: 1px solid #fffb;
+  background: #fffc;
+  box-shadow: 0 3px 12px #14263842;
+  pointer-events: none;
+}
+.touch-run {
+  right: var(--edge);
+  flex-direction: column;
+  gap: 12px;
+}
+.touch-run .icon {
+  width: 50px;
+  height: 50px;
+}
+.valley[data-touch='true'] .valley-prompt {
+  bottom: calc(190px + var(--safeB));
+}
+.valley[data-touch='true'] .valley-prompt button {
+  font-size: 14px;
+  padding: 9px 17px;
+}
+@media (max-width: 960px) {
+  .valley-drag {
+    display: none;
+  }
+  .valley-keys {
+    gap: 6px;
+  }
+}
+@media (max-width: 780px) {
+  dialog.valley {
+    --edge: 16px;
+    --safeT: max(15px, env(safe-area-inset-top));
+    --safeB: max(16px, env(safe-area-inset-bottom));
+  }
+  .valley-top,
+  .valley-title,
+  .valley-status {
+    gap: 8px;
+  }
+  .valley .valley-top .icon {
+    width: 38px;
+    height: 38px;
+  }
+  .valley-title > svg {
+    width: 28px;
+    height: 28px;
+  }
+  .valley-title small,
+  .valley-label {
+    font-size: 9px;
+  }
+  .valley-tip {
+    font-size: 13px;
+  }
+  .valley-mode {
+    width: 34px;
+    height: 34px;
+  }
+  .valley-mode svg {
+    width: 17px;
+  }
+  .valley-nav {
+    top: calc(var(--safeT) + 49px);
+  }
+  .valley-heading {
+    font-size: 12px;
+    padding: 5px 11px 5px 6px;
+    gap: 7px;
+  }
+  .valley-guide dl {
+    font-size: 12px;
+  }
+  .valley-heading small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 400px) {
+  .valley-title > svg,
+  .valley-mode {
+    display: none;
+  }
+  .valley-top {
+    gap: 5px;
+  }
+  .valley-top .icon svg {
+    width: 17px;
+  }
+  .game-pad {
+    width: 100px;
+    height: 100px;
+  }
+  .valley .valley-status {
+    gap: 4px;
+  }
+  .guide-actions button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  dialog.valley {
+    --edge: 16px;
+    --safeT: max(10px, env(safe-area-inset-top));
+    --safeB: max(10px, env(safe-area-inset-bottom));
+  }
+  .valley-title h2 {
+    font-size: 18px;
+  }
+  .valley-title small {
+    font-size: 9px;
+  }
+  .valley-title > svg,
+  .valley-mode {
+    display: none;
+  }
+  .valley-nav {
+    top: var(--safeT);
+  }
+  .valley-heading {
+    font-size: 12px;
+    padding: 4px 10px 4px 6px;
+  }
+  .valley-top {
+    gap: 6px;
+  }
+  .valley .valley-top .icon {
+    width: 36px;
+    height: 36px;
+  }
+  .valley-tip {
+    font-size: 12px;
+  }
+  .valley-label {
+    font-size: 9px;
+  }
+  .game-pad {
+    width: 96px;
+    height: 96px;
+  }
+  .game-pad,
+  .touch-run {
+    bottom: calc(var(--safeB) + 45px);
+  }
+  .touch-run .icon {
+    width: 42px;
+    height: 42px;
+  }
+  .touch-run {
+    gap: 6px;
+  }
+  .valley[data-touch='true'] .valley-prompt,
+  .valley-prompt {
+    bottom: max(30px, 12%);
+  }
+  .valley-keys .icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-height: 540px) and (max-width: 620px) and (orientation: landscape) {
+  .valley-nav {
+    top: calc(var(--safeT) + 41px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .valley-loading {
+    animation: none;
+  }
+}

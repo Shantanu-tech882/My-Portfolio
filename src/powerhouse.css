@@ -1,0 +1,474 @@
+.powerhouse .case-intro {
+  padding-block: clamp(18px, 2vw, 36px) clamp(42px, 5vw, 88px);
+}
+@media (min-width: 741px) {
+  .powerhouse .case-intro {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .powerhouse .case-intro h1 {
+    font-size: clamp(36px, 5.45vw, 104px);
+  }
+}
+.powerhouse .film-shell:before {
+  inset: -10% -8%;
+  background: radial-gradient(ellipse at center, #c6843170, #d3913228 44%, transparent 70%);
+}
+.powerhouse .film-shell:after {
+  content: '';
+  position: absolute;
+  inset: 9% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(-42deg, #d9932e47 0 1px, transparent 1px 6px);
+  clip-path: polygon(
+    0 0,
+    35% 0,
+    50% 23%,
+    65% 0,
+    100% 0,
+    66% 50%,
+    100% 100%,
+    65% 100%,
+    50% 77%,
+    35% 100%,
+    0 100%,
+    34% 50%
+  );
+  mask-image: radial-gradient(ellipse, #000 22%, #000a 70%, transparent 98%);
+}
+.powerhouse .film {
+  width: min(100%, clamp(258px, calc(56.25svh - 164px), 426px));
+  box-shadow:
+    0 26px 60px -20px #13090194,
+    0 0 0 1px #cfaf6842;
+}
+.powerhouse .film:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+.powerhouse .film-controls {
+  background: #121211;
+}
+.powerhouse .film-controls input {
+  accent-color: var(--accent);
+}
+.powerhouse .film-controls button:hover {
+  color: var(--accent);
+}
+.fitness-demo {
+  padding-block: clamp(50px, 7vw, 126px);
+}
+.fitness-demo > div {
+  min-width: 0;
+}
+.fitness-intro blockquote {
+  margin: clamp(24px, 2.6vw, 40px) 0 0;
+  max-width: 22ch;
+  font:
+    italic 470 clamp(27px, 2.25vw, 41px)/1.13 Newsreader,
+    serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.fitness-intro .gym-link {
+  margin-top: 19px;
+  max-width: 100%;
+  transition: color 0.24s;
+}
+.fitness-intro .gym-link:hover {
+  color: var(--gold);
+}
+.bmi-card {
+  --fit-line: rgb(255 255 255 / 0.17);
+  position: relative;
+  margin: auto;
+  width: min(100%, 544px);
+  padding: clamp(24px, 3.3vw, 50px);
+  background:
+    radial-gradient(ellipse at 94% 122%, #cb833246, transparent 62%),
+    linear-gradient(139deg, #1d1b19, #101012 60%, #1a1611);
+  color: #faf9f5;
+  border-radius: 22px;
+  isolation: isolate;
+  box-shadow:
+    inset 0 0 0 1px #ffffff1c,
+    0 26px 46px -30px #160c0166;
+  scroll-margin-top: 20px;
+}
+.bmi-card:before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: repeating-linear-gradient(-52deg, #ffe18412 0 1px, transparent 1px 8px);
+  mask-image: radial-gradient(ellipse at 100% 90%, #000, transparent 51%);
+}
+.fit-top,
+.fit-tail,
+.fit-edit,
+.fit-switch,
+.bmi-tag,
+.fit-action,
+#bmi-result,
+.routine li,
+.fit-field {
+  display: flex;
+  align-items: center;
+}
+.fit-top,
+.fit-tail,
+.routine li {
+  justify-content: space-between;
+  gap: 10px;
+}
+.fit-top {
+  flex-wrap: wrap;
+}
+.bmi-tag {
+  gap: 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+}
+.bmi-tag svg {
+  color: var(--accent);
+  stroke-width: 2;
+}
+.fit-switch {
+  border-radius: 30px;
+  gap: 2px;
+  padding: 3px;
+  background: #0005;
+  border: 1px solid var(--fit-line);
+}
+.fit-switch button,
+.fit-edit {
+  min-height: 40px;
+  color: #d7d3cc;
+  font-size: 13px;
+  font-weight: 650;
+}
+.fit-switch button {
+  border-radius: 24px;
+  padding: 0 15px;
+  transition:
+    color 0.18s,
+    background 0.2s;
+}
+.fit-switch button:hover {
+  color: white;
+}
+.fit-switch button[aria-pressed='true'] {
+  color: #171303;
+  background: var(--accent);
+}
+.measurements {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.5vw, 20px);
+  margin: 34px 0 28px;
+}
+.measurements > div,
+.fit-height > * {
+  min-width: 0;
+}
+.measure-name {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.fit-field {
+  background: #09090ba1;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  gap: 5px;
+  padding-inline: clamp(10px, 1.1vw, 18px);
+  cursor: text;
+  transition: border-color 0.2s;
+}
+.fit-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #ffdc0024;
+}
+.fit-field:has([aria-invalid='true']) {
+  border-color: #ff9c82;
+}
+.fit-field input {
+  min-width: 0;
+  width: 100%;
+  background: none;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  height: 66px;
+  border: 0;
+  outline: none;
+  caret-color: var(--accent);
+  padding: 0;
+}
+.fit-field input::placeholder {
+  color: #969690;
+  opacity: 1;
+}
+.fit-field span {
+  font-size: 14px;
+  color: #c9c6c0;
+  font-weight: 550;
+}
+.fit-height {
+  display: flex;
+  gap: 7px;
+}
+.fit-height .fit-field {
+  padding-inline: 8px;
+}
+.fit-height input {
+  font-size: 21px;
+}
+.fit-height .fit-field:first-child {
+  flex: 0.7;
+}
+.fit-height .fit-field:last-child {
+  flex: 1;
+}
+#bmi-errors {
+  color: #ffbba0;
+  font-size: 14px;
+  margin: -10px 0 22px;
+}
+.fit-action {
+  width: 100%;
+  justify-content: center;
+  gap: 13px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #151305;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+.fit-action svg {
+  stroke-width: 2;
+  transition: transform 0.3s var(--timing);
+}
+.fit-action:hover {
+  background: #ffe768;
+}
+.bmi-submit:hover svg {
+  transform: translateX(4px);
+}
+.bmi-visit:hover svg {
+  transform: translate(3px, -3px);
+}
+.fit-tail,
+.fit-note,
+.fit-caution {
+  color: #c3bfb9;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.fit-tail {
+  margin-top: 11px;
+}
+.fit-edit {
+  gap: 6px;
+  padding-inline: 4px;
+  border-radius: 8px;
+}
+.fit-edit:hover {
+  color: var(--accent);
+}
+.fit-caution {
+  margin-top: 19px;
+  border-top: 1px solid var(--fit-line);
+  padding-top: 19px;
+}
+.fit-caution a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fit-caution a:hover {
+  color: white;
+}
+#bmi-result {
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin: 10px 0 22px;
+}
+#bmi-result:focus,
+#bmi-title:focus {
+  outline: none;
+}
+#bmi-score {
+  font-weight: 650;
+  font-size: clamp(48px, 4.3vw, 74px);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#bmi-result span {
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+.routine-title {
+  padding-top: 18px;
+  border-top: 1px solid var(--fit-line);
+}
+.routine-title h3 {
+  font-size: clamp(17px, 1.3vw, 21px);
+  font-weight: 650;
+}
+.routine-title .fit-switch button {
+  min-height: 36px;
+  padding-inline: 12px;
+}
+.routine {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  counter-reset: moves;
+}
+.routine li {
+  position: relative;
+  padding: 9px 0 9px 30px;
+  font-size: 15px;
+  line-height: 1.5;
+  counter-increment: moves;
+}
+.routine li:before {
+  content: counter(moves, decimal-leading-zero);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  font-size: 12px;
+  font-weight: 750;
+  color: #efd567;
+}
+.routine li b {
+  font-size: 13px;
+  white-space: nowrap;
+  align-self: flex-start;
+  margin-top: 2px;
+  font-weight: 650;
+  color: #e8e5df;
+}
+.fit-note {
+  margin: 0 0 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fit-result {
+    animation: fit-show 0.38s var(--timing);
+  }
+  @keyframes fit-show {
+    from {
+      opacity: 0.2;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 1060px) {
+  .bmi-card {
+    padding: 24px;
+  }
+  .fit-switch button {
+    padding-inline: 11px;
+  }
+  .measurements:has(.fit-height) {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-block: 20px;
+  }
+}
+@media (max-width: 740px) {
+  .powerhouse .case-start {
+    padding-top: calc(var(--bar) + 16px);
+  }
+  .powerhouse .case-intro {
+    padding-block: 24px 52px;
+    gap: 28px;
+  }
+  .powerhouse .case-intro h1 {
+    margin-top: 16px;
+    font-size: clamp(36px, 9vw, 64px);
+  }
+  .powerhouse .case-intro p {
+    margin-top: 12px;
+  }
+  .powerhouse .case-intro .pill {
+    margin-top: 20px;
+  }
+  .powerhouse .film {
+    width: min(100%, clamp(258px, 38svh, 362px));
+  }
+  .fitness-intro blockquote {
+    max-width: 28ch;
+  }
+  .fitness-demo .bmi-card {
+    margin: 0 auto;
+  }
+  .fit-field input {
+    height: 58px;
+  }
+  .measurements {
+    margin-block: 22px;
+    gap: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .bmi-card {
+    padding: 22px 18px;
+  }
+  .bmi-tag {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    gap: 6px;
+  }
+  .bmi-tag svg {
+    width: 16px;
+  }
+  .fit-switch button {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .routine li {
+    font-size: 14px;
+  }
+  .fit-action {
+    font-size: 14px;
+  }
+  .fit-tail {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .powerhouse .case-start .container,
+  .fitness-demo {
+    width: calc(100% - 36px);
+  }
+  .fit-field {
+    padding-inline: 7px;
+  }
+  .measurements {
+    gap: 9px;
+  }
+  .bmi-tag svg {
+    display: none;
+  }
+}

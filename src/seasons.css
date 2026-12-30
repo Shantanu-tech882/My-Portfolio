@@ -1,0 +1,324 @@
+.season-picker {
+  position: relative;
+}
+.season-toggle,
+.season-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.season-toggle {
+  padding: 0 10px 0 5px;
+}
+.season-toggle svg:last-child {
+  transition: transform 0.28s var(--timing);
+}
+.season-toggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.season-toggle:hover,
+.season-toggle[aria-expanded='true'] {
+  color: var(--gold);
+}
+.season-list {
+  position: absolute;
+  right: -32px;
+  top: calc(100% + 8px);
+  width: min(272px, 90vw);
+  max-height: calc(100dvh - 84px);
+  overflow: auto;
+  padding: 8px;
+  border-radius: 21px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 14px 58px #07192e1a;
+  animation: into-view 0.28s var(--timing);
+}
+.season-list button {
+  display: grid;
+  grid-template-columns: 19px 1fr auto 16px;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 13px;
+  outline-offset: -2px;
+}
+.season-list button:hover,
+.season-list button[aria-pressed='true'] {
+  background: var(--tint);
+}
+.season-list [aria-pressed='true'] svg {
+  color: var(--gold);
+}
+.season-list small {
+  grid-column: 3;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+.season-list p {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 7px 10px 5px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+@media (min-width: 901px) and (max-width: 1220px) {
+  .header:has(.season-picker) nav {
+    left: 44%;
+    gap: 2.4vw;
+  }
+  .season-toggle span {
+    display: none;
+  }
+  .season-toggle {
+    padding: 0;
+    gap: 4px;
+  }
+}
+@media (min-width: 901px) and (max-width: 985px) {
+  .header:has(.season-picker) nav {
+    left: 42%;
+  }
+  .header:has(.season-picker) .resume-link {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .season-list {
+    right: -91px;
+  }
+}
+@media (max-width: 440px) {
+  .season-toggle span {
+    display: none;
+  }
+  .season-toggle {
+    gap: 4px;
+    padding: 0 5px;
+  }
+  .season-list {
+    right: -88px;
+  }
+}
+:root:not([data-theme='night']) .hero[data-season='winter'] {
+  --mist: #eff4f8;
+}
+:root:not([data-theme='night']) .hero[data-season='spring'] {
+  --mist: #fff5f1;
+}
+:root:not([data-theme='night']) .hero[data-season='summer'] {
+  --mist: #fff9ed;
+}
+:root:not([data-theme='night']) .hero[data-season='autumn'] {
+  --mist: #fcf2e2;
+}
+.hero[data-season] {
+  transition: background 1.2s ease-in-out;
+  isolation: auto;
+}
+.page-weather {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+/* Draw the backdrop and its controls first, then the weather, then the
+   actual copy, project screenshots and links. The modal top layer is separate. */
+.hero[data-season] .stage,
+.hero[data-season]::after {
+  z-index: 0;
+}
+.hero[data-season] .hero-inner,
+#root:has(.page-weather) :is(.section, .case-start .container, .next, .beyond > .container, footer) {
+  position: relative;
+  z-index: 1;
+}
+.hero[data-season] .hero-base {
+  z-index: 2;
+}
+#root:has(.page-weather) {
+  isolation: isolate;
+}
+#root:has(.page-weather) .beyond {
+  isolation: auto;
+  background: transparent;
+}
+#root:has(.page-weather) .night-land {
+  background: #172329;
+}
+@media print {
+  .page-weather {
+    display: none;
+  }
+}
+.hero[data-season] .hero-inner {
+  pointer-events: none;
+}
+.hero[data-season]::after {
+  pointer-events: none;
+}
+.hero[data-season] .identity {
+  pointer-events: auto;
+}
+.stage.seasonal {
+  aspect-ratio: 1812/941;
+  right: 0;
+  height: auto;
+}
+.stage.seasonal img {
+  width: 92.27373%;
+  object-fit: fill;
+}
+.seasonal:not(.ready) img {
+  width: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+.seasonal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.seasonal button {
+  position: absolute;
+  display: none;
+  pointer-events: auto;
+  outline-offset: -4px;
+}
+.seasonal.ready button {
+  display: block;
+}
+.seasonal .canopy {
+  right: 0;
+  top: 3%;
+  width: 22%;
+  height: 51%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 41% 100%, 42% 65%, 16% 41%, 0 37%);
+}
+.seasonal .river {
+  inset: 54.6% 0 0;
+  width: 100%;
+  height: 45.4%;
+  cursor: crosshair;
+}
+.seasonal button:focus-visible {
+  outline: 0;
+  background: radial-gradient(ellipse at 65% 45%, #fff3, transparent 70%);
+}
+.seasonal button:focus-visible::after {
+  position: absolute;
+  top: 45%;
+  right: 22%;
+  content: attr(aria-label);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.seasonal .river:focus-visible::after {
+  right: 60%;
+}
+@media (min-aspect-ratio: 19/10) and (min-width: 1100px) {
+  .stage.seasonal {
+    width: min(calc(50% + min(770px, 37vw)), 190svh);
+    bottom: -6%;
+  }
+}
+@media (max-width: 900px) {
+  .stage.seasonal {
+    width: 110%;
+  }
+}
+@media (max-width: 740px) {
+  .stage.seasonal {
+    width: 137%;
+  }
+}
+@media (max-width: 540px) {
+  .stage.seasonal {
+    width: 144%;
+    bottom: 20px;
+  }
+  .hero[data-season]:after {
+    height: calc(72vw + 38px);
+  }
+  .seasonal .canopy:focus-visible::after {
+    right: 7%;
+    padding: 4px;
+    font-size: 11px;
+  }
+}
+
+.stage.seasonal.ready {
+  mask: none;
+}
+.stage.seasonal.ready img {
+  opacity: 0;
+}
+.stage.seasonal .terrain,
+.stage.seasonal .weather {
+  mask-image:
+    linear-gradient(90deg, transparent, #0002 12%, black 44%), linear-gradient(transparent, black 7%);
+  mask-composite: intersect;
+}
+.stage.seasonal .boughs {
+  width: 48.3444%;
+  height: 95.6429%;
+  inset: -12.7524% 0 auto auto;
+  mask-image: linear-gradient(transparent 1%, black 8%);
+}
+.stage.seasonal .branch-end {
+  top: -6.5%;
+  right: 21.8%;
+  width: 22%;
+  height: 22%;
+  clip-path: polygon(0 10%, 100% 0, 100% 62%, 54% 64%, 37% 100%, 0 79%);
+}
+.stage.seasonal .canopy {
+  top: -7%;
+  height: 61%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 39% 100%, 40% 72%, 12% 47%, 0 42%);
+}
+@media (max-width: 900px), (max-aspect-ratio: 13/10), (min-aspect-ratio: 19/10) {
+  .stage.seasonal .terrain,
+  .stage.seasonal .weather {
+    mask-image:
+      linear-gradient(90deg, transparent, black 43%),
+      linear-gradient(transparent, black 7% 87%, transparent);
+  }
+}
+@media (max-width: 740px) {
+  .stage.seasonal .terrain,
+  .stage.seasonal .weather {
+    mask-image: linear-gradient(transparent, black 7% 91%, transparent);
+  }
+}
+@media (min-width: 901px) and (max-aspect-ratio: 13/10) {
+  .stage.seasonal {
+    width: 99%;
+  }
+}
+@media (min-width: 901px) and (min-aspect-ratio: 33/20) {
+  .header:not(.raised):has(.season-picker) {
+    background: linear-gradient(
+        color-mix(in srgb, var(--paper) 95%, transparent),
+        color-mix(in srgb, var(--paper) 84%, transparent) 65%,
+        transparent
+      )
+      padding-box;
+  }
+}

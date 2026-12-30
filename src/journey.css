@@ -1,0 +1,362 @@
+/* The trail follows the two bends of the SS mark. Keep native scroll controls. */
+.journey-ready {
+  scrollbar-color: var(--gold) transparent;
+  scrollbar-width: thin;
+}
+.journey {
+  position: fixed;
+  top: 50%;
+  right: calc(var(--gutter) * 0.5 - 22px);
+  transform: translateY(-50%);
+  z-index: 6;
+  user-select: none;
+}
+.trail-rail {
+  position: relative;
+  width: 44px;
+  height: clamp(230px, 32svh, 310px);
+  touch-action: none;
+  cursor: grab;
+}
+.trail-map,
+.pocket-trail svg,
+.shore > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.trail-shadow {
+  stroke: var(--paper);
+  opacity: 0.55;
+  stroke-width: 3;
+}
+.trail-rest {
+  stroke: var(--ink);
+  opacity: 0.46;
+  stroke-dasharray: 2 3;
+}
+.trail-done {
+  stroke: var(--gold);
+  stroke-width: 1.7;
+  clip-path: inset(0 0 calc(100% - var(--along, 0%)) 0);
+}
+.waypoint,
+.trail-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.trail-stop {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transition: scale 0.2s;
+}
+.trail-label {
+  pointer-events: none;
+  position: absolute;
+  right: 95%;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 60px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  opacity: 0;
+  translate: 6px 0;
+  transition:
+    opacity 0.18s,
+    translate 0.18s;
+}
+.trail-label b {
+  color: #ebc793;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.65rem;
+}
+[data-theme='night'] .trail-label b {
+  color: #7a531a;
+}
+.trail-rail:not([data-scrubbing]) .waypoint:is(:focus-visible, :hover) .trail-label {
+  opacity: 1;
+  translate: 0;
+}
+.waypoint:hover .trail-stop {
+  scale: 1.5;
+  background: var(--gold);
+}
+.trail-pin {
+  pointer-events: none;
+  top: var(--along, 0%);
+  left: var(--x, 22px);
+  width: 25px;
+  height: 25px;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0rad));
+  filter: drop-shadow(0 2px 4px #0c24331a);
+}
+.trail-pin svg {
+  width: 100%;
+}
+[data-scrubbing],
+[data-scrubbing] * {
+  cursor: grabbing;
+}
+.pocket-trail,
+.shore,
+.ink-mark,
+.almanac {
+  display: none;
+}
+.header nav a[aria-current='location'] {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 7px;
+}
+@media (max-width: 960px), (max-height: 540px) {
+  .trail-rail {
+    display: none;
+  }
+  .journey {
+    top: 76px;
+    left: 0;
+    right: 0;
+    transform: none;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .header.raised ~ .journey {
+    opacity: 1;
+  }
+  .pocket-trail {
+    display: block;
+    height: 12px;
+    position: relative;
+    top: -6px;
+  }
+  .pocket-stroke {
+    clip-path: inset(0 calc(100% - var(--along, 0%)) 0 0);
+  }
+  .pocket-trail:after {
+    content: '';
+    position: absolute;
+    left: clamp(4px, var(--along, 0%), 100% - 4px);
+    top: var(--crest, 50%);
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+}
+@media (max-width: 900px) {
+  .journey {
+    top: var(--bar);
+  }
+}
+.journey-ready .hero-base {
+  z-index: 2;
+}
+.hero-base .lake-cue {
+  width: 54px;
+  height: 27px;
+  display: block;
+  margin: 5px auto 0;
+}
+.lake-cue ellipse {
+  opacity: 0.65;
+  transform-origin: 32px 23px;
+}
+.journey-ready .almanac {
+  display: block;
+  width: min(94%, 410px);
+  margin-top: 2rem;
+  color: var(--ink);
+}
+.almanac-sun {
+  transform: translate(var(--sun-x, 240px), var(--sun-y, 17px));
+}
+.almanac-glint {
+  transform: translateX(var(--sun-x, 240px));
+}
+.lunar {
+  opacity: 0;
+}
+[data-theme='night'] .lunar {
+  opacity: 1;
+}
+#contact > .container {
+  position: relative;
+}
+.journey-ready .ink-mark {
+  display: block;
+  position: absolute;
+  top: 12%;
+  right: 3%;
+  width: clamp(160px, 22vw, 310px);
+  color: var(--gold);
+  pointer-events: none;
+}
+@media (max-width: 840px) {
+  .journey-ready .ink-mark {
+    display: none;
+  }
+  .journey-ready .almanac {
+    width: min(74%, 310px);
+    margin-top: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lake-cue path {
+    animation: dip 2.8s ease-in-out infinite;
+  }
+  .lake-cue ellipse {
+    animation: cue-ring 2.8s ease-out infinite;
+  }
+  .lake-cue ellipse + ellipse {
+    animation-delay: 0.32s;
+  }
+  @keyframes dip {
+    0%,
+    70%,
+    100% {
+      transform: translateY(0);
+    }
+    26% {
+      transform: translateY(5px);
+    }
+  }
+  @keyframes cue-ring {
+    0%,
+    15% {
+      opacity: 0;
+      scale: 0.3;
+    }
+    32% {
+      opacity: 0.82;
+    }
+    82%,
+    100% {
+      opacity: 0;
+      scale: 1.15;
+    }
+  }
+  .journey-ready .shore {
+    display: block;
+    position: absolute;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(80px, 16vw, 30svh);
+    z-index: 1;
+    pointer-events: none;
+    translate: 0 calc((1 - var(--rise, 0)) * 101%);
+  }
+  .shore-far {
+    transform: translateY(calc((1 - var(--rise, 0)) * -45px));
+  }
+  .shore-rim {
+    stroke: var(--gold);
+    stroke-width: 1.4;
+    clip-path: inset(0 calc(100% - var(--draw, 0%)) 0 0);
+  }
+  .summit-light {
+    position: absolute;
+    left: var(--draw, 0%);
+    top: var(--summit, 50%);
+    width: 7px;
+    height: 7px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #ffedc9;
+    box-shadow:
+      0 0 0 1px var(--gold),
+      0 0 12px 5px #ffe4b9ae;
+  }
+  .range-0 {
+    translate: calc(var(--range-shift, 0) * -18px) 0;
+  }
+  .range-1 {
+    translate: calc(var(--range-shift, 0) * 14px) 0;
+  }
+  .range-2 {
+    translate: calc(var(--range-shift, 0) * 38px) 0;
+  }
+  .journey-ready :is(.section, .work-item, .public-note, .services details, .beyond, footer) {
+    --lift: calc(1 - var(--arrive, 1));
+  }
+  .journey-ready :is(.section, footer) h2,
+  .journey-ready .beyond h2 {
+    translate: 0 calc(var(--lift, 0) * 0.48em);
+    opacity: calc(1 - var(--lift, 0) * 0.64);
+    clip-path: inset(-25% -12% calc(-25% + var(--lift, 0) * 65%) -12%);
+  }
+  .journey-ready .section .eyebrow:before {
+    transform-origin: left;
+    scale: calc(1 - var(--lift, 0) * 0.94) 1;
+  }
+  .journey-ready .public-note::before {
+    scale: calc(1 - var(--lift, 0) * 0.96) 1;
+  }
+  .journey-ready .public-note > * {
+    translate: 0 calc(var(--lift, 0) * 12px);
+    opacity: calc(1 - var(--lift, 0) * 0.55);
+  }
+  .journey-ready .services details > * {
+    translate: calc(var(--lift, 0) * -18px) 0;
+    opacity: calc(1 - var(--lift, 0) * 0.6);
+  }
+  .journey-ready .work-item .product {
+    animation: none;
+    transform: perspective(1100px) rotateX(calc(var(--lift, 0) * 11deg))
+      scale(calc(1 - var(--lift, 0) * 0.08));
+    translate: 0 calc(var(--lift, 0) * 42px);
+  }
+  .work-item .phone:first-child {
+    translate: calc(var(--lift, 0) * 80%) calc(var(--lift, 0) * 16%);
+    rotate: calc(var(--lift, 0) * 13deg);
+  }
+  .work-item .phone:nth-child(2) {
+    translate: calc(var(--lift, 0) * -80%) calc(var(--lift, 0) * 16%);
+    rotate: calc(var(--lift, 0) * -13deg);
+  }
+  .work-item .phone:last-child {
+    translate: 0 calc(var(--lift, 0) * 13%);
+  }
+  .work-item .product:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 33%, #fff2 48%, transparent 63%);
+    translate: calc(100% - var(--lift, 0) * 200%) 0;
+    pointer-events: none;
+  }
+  .beyond .land {
+    transform: translateY(calc((var(--travel, 0.5) - 0.5) * 10%)) scale(1.12);
+  }
+  .ink-mark path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--sign, 1));
+  }
+  .case-start .product {
+    translate: 0 calc(var(--departure, 0) * 12%);
+    scale: calc(1 + var(--departure, 0) * 0.06);
+  }
+  .journey-ready .feature .gallery,
+  .journey-ready .demo {
+    translate: 0 calc(var(--lift, 0) * 28px);
+  }
+}
+@media print {
+  .journey,
+  .shore,
+  .ink-mark,
+  .almanac {
+    display: none !important;
+  }
+}
