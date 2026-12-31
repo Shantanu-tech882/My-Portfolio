@@ -157,11 +157,11 @@ export function FitnessDemo() {
         <blockquote>{tr('“Trade your next scroll for your first rep.”')}</blockquote>
         <a
           className="line-link gym-link"
-          href={profile.powerhouse}
+          href={profile.profitness}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {tr('Visit Powerhouse Fit X')} <ArrowUpRight />
+          {tr('Visit Pro Fitness Gym')} <ArrowUpRight />
         </a>
       </div>
       <div className="demo bmi-card" ref={card}>
@@ -266,11 +266,11 @@ export function FitnessDemo() {
             </div>
             <a
               className="fit-action bmi-visit"
-              href={profile.powerhouse}
+              href={profile.profitness}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {tr('Try Powerhouse Fit X')} <ArrowUpRight size={18} />
+              {tr('Try Pro Fitness Gym')} <ArrowUpRight size={18} />
             </a>
           </div>
         )}

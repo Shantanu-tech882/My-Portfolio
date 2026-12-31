@@ -16,8 +16,8 @@ I’m a BCA student specialising in Artificial Intelligence and Deep Learning at
 Selected work
 Project	What I built	Try it
 OUT-STAND	A study planner that turns a syllabus into daily tasks, with an AI tutor, practice quizzes and a focus mode.	Open the app
-Powerhouse Fit X	A website concept for a gym in Chakradharpur, with training zones, a weekly planner and membership options.	Visit the site
-Select a project name to see its short film, screenshots and interactive demo. Turn the page in the OUT-STAND notebook or use the Powerhouse Fit X BMI calculator to see an eight-minute routine.
+Pro Fitness Gym	A website for Pro Fitness Gym in Chakradharpur, with four training zones, a weekly planner, a BMI calculator and WhatsApp membership and trial enquiries.	[Visit the site](https://profitness-foryou.netlify.app/)
+Select a project name to see its short film, screenshots and interactive demo. Turn the page in the OUT-STAND notebook or use the Pro Fitness Gym BMI calculator to see an eight-minute routine.
 Beyond Code
 Open Beyond Code and choose Explore the valley. Walk to the pier, board the boat and head for the opposite bank. At full throttle, the crossing takes about seven seconds. A rover is waiting by the trailhead.
 Action	Desktop controls

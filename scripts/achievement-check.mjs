@@ -194,8 +194,8 @@ try {
     await noOverflow()
     console.log('Verified gallery and zoom', width, height)
   }
-  await p.goto(url + '#/powerhouse')
-  await p.waitForSelector('.case.powerhouse')
+  await p.goto(url + '#/profitness')
+  await p.waitForSelector('.case.profitness')
   await p.locator('#nav [href="#achievement"]').click()
   await p.waitForSelector('#achievement')
   await p.waitForSelector('.waypoint[href="#achievement"][aria-current]')

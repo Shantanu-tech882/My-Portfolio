@@ -23,7 +23,7 @@ import night from './assets/night.webp'
 import './style.css'
 import './cases.css'
 import './outstand.css'
-import './powerhouse.css'
+import './profitness.css'
 import { useContactInk } from './useContactInk'
 import { Journey, homeSections } from './Journey'
 import { InkMark, Ridge, ScrollCue } from './Landmarks'
@@ -397,7 +397,9 @@ function saveTheme(value: 'day' | 'night') {
 
 // The same choice applies to Vite, production and the double-clickable HTML.
 const classic = new URLSearchParams(location.search).get('hero') === 'classic'
-const current = () => location.hash.slice(1) || 'top'
+// Keep previously shared gym links working without adding a history entry.
+const current = () =>
+  location.hash === '#/powerhouse' ? '/profitness' : location.hash.slice(1) || 'top'
 function App() {
   const calendar = useSeasons()
   const [dark, mode] = useState(() => readTheme() === 'night')
@@ -423,6 +425,9 @@ function App() {
   }, [])
   const last = useRef<string | null>(null)
   useLayoutEffect(() => {
+    if (page === 'profitness' && location.hash === '#/powerhouse') {
+      history.replaceState(history.state, '', '#/profitness')
+    }
     const title = page === 'resume' ? tr('Résumé') : projects[page as Project]
     document.title = title
       ? title + ' — Shantanu Shaw'
@@ -457,7 +462,7 @@ function App() {
       <main tabIndex={-1} id="content">
         {page === 'resume' ? (
           <Resume />
-        ) : page === 'outstand' || page === 'powerhouse' ? (
+        ) : page === 'outstand' || page === 'profitness' ? (
           <CaseStudy key={page} project={page} />
         ) : (
           <>
@@ -471,7 +476,7 @@ function App() {
       )}
       {page !== 'resume' && <Footer key={'contact-' + locale.code + page} dark={dark} />}
       {page !== 'resume' && !classic && (
-        <Journey key={page} project={page === 'outstand' || page === 'powerhouse' ? page : ''} />
+        <Journey key={page} project={page === 'outstand' || page === 'profitness' ? page : ''} />
       )}
     </>
   )

@@ -174,7 +174,7 @@ try {
   assert.equal(await p.locator('.endline .socials a[href="#contact"]').count(), 1)
   assert.equal(await p.locator('#contact-company').evaluate((el) => el.tabIndex), -1)
   for (const [hash, selector, count, hasForm] of [
-    ['#/powerhouse', '.bmi-form', 2, true],
+    ['#/profitness', '.bmi-form', 2, true],
     ['#top', '.hero', 6, true],
     ['#/resume', '.cv', 2, false],
   ]) {
@@ -182,7 +182,7 @@ try {
     await p.waitForSelector(selector)
     await contacts(p, count, hasForm)
     assert.equal(await p.locator('.binding, .case.outstand .film').count(), 0)
-    assert.equal(await p.locator('.film').count(), hash === '#/powerhouse' ? 1 : 0)
+    assert.equal(await p.locator('.film').count(), hash === '#/profitness' ? 1 : 0)
   }
   await p.close()
   console.log(

@@ -4,35 +4,40 @@ import type { TouchEvent as ReactTouchEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react'
 import { OutstandFilm } from './OutstandFilm'
 import { StudyBook } from './StudyBook'
-import { projects, type Project } from './profile'
+import { profile, projects, type Project } from './profile'
 import { FilmPlayer } from './FilmPlayer'
 import { FitnessDemo } from './FitnessDemo'
-import powerhouseFilm from './assets/powerhouse-film.mp4'
+import profitnessFilm from './assets/profitness-film.mp4'
+import profitnessPoster from './assets/profitness-poster.webp'
 import dashboard from './assets/dashboard.webp'
 import quiz from './assets/quiz.webp'
 import tutor from './assets/tutor.webp'
 import timer from './assets/timer.webp'
 import focus from './assets/focus.webp'
 import plan from './assets/plan.webp'
-import club from './assets/club.webp'
-import overview from './assets/overview.webp'
-import strength from './assets/strength.webp'
-import machines from './assets/machines.webp'
-import cardio from './assets/cardio.webp'
-import weights from './assets/weights.webp'
-import planner from './assets/planner.webp'
-import monthly from './assets/monthly.webp'
-import total from './assets/total.webp'
+import gymHome from './assets/profitness-home.webp'
+import gymOpeningHours from './assets/profitness-opening-hours.webp'
+import gymStrength from './assets/profitness-strength.webp'
+import gymConditioning from './assets/profitness-conditioning.webp'
+import gymCardio from './assets/profitness-cardio.webp'
+import gymWeightManagement from './assets/profitness-weight-management.webp'
+import gymBmiCalculator from './assets/profitness-bmi-calculator.webp'
+import gymTrainingDays from './assets/profitness-training-days.webp'
+import gymWeeklySplit from './assets/profitness-weekly-split.webp'
+import gymMembership from './assets/profitness-membership.webp'
+import gymFeeEnquiry from './assets/profitness-fee-enquiry.webp'
+import gymTrialVisit from './assets/profitness-trial-visit.webp'
 
 const dimensions: Record<Project, { width: number; height: number }> = {
   outstand: { width: 691, height: 1536 },
-  powerhouse: { width: 800, height: 1648 },
+  profitness: { width: 1200, height: 2472 },
 }
 
 type Shot = [src: string, label: string]
 
 function Product({ project }: { project: Project }) {
-  const shots = project === 'outstand' ? [timer, quiz, dashboard] : [overview, strength, club]
+  const shots =
+    project === 'outstand' ? [timer, quiz, dashboard] : [gymStrength, gymConditioning, gymHome]
   const size = dimensions[project]
   return (
     <div className={'product ' + project} aria-hidden="true">
@@ -60,7 +65,7 @@ export function Work() {
         <span className="period">.</span>
       </h2>
       <div className="work-grid">
-        {(['outstand', 'powerhouse'] as const).map((id) => (
+        {(['outstand', 'profitness'] as const).map((id) => (
           <a href={'#/' + id} className="work-item" key={id}>
             <Product project={id} />
             <div className="work-line">
@@ -69,7 +74,7 @@ export function Work() {
                 <p>
                   {id === 'outstand'
                     ? tr('AI study planner · Web & mobile')
-                    : tr('Gym website · Business concept')}
+                    : tr('Gym website · Fitness & training')}
                 </p>
               </div>
               <span>
@@ -304,7 +309,7 @@ function ScreenshotViewer({
 
 export function CaseStudy({ project }: { project: Project }) {
   const study = project === 'outstand'
-  const other = study ? 'powerhouse' : 'outstand'
+  const other = study ? 'profitness' : 'outstand'
   const size = dimensions[project]
   const gallery: Shot[] = study
     ? [
@@ -316,15 +321,18 @@ export function CaseStudy({ project }: { project: Project }) {
         [timer, tr('Timer')],
       ]
     : [
-        [club, tr('Homepage')],
-        [overview, tr('The club')],
-        [strength, tr('Strength')],
-        [machines, tr('Machines')],
-        [cardio, tr('Cardio')],
-        [weights, tr('Weights')],
-        [planner, tr('Planner')],
-        [monthly, tr('Membership')],
-        [total, tr('Joining fee')],
+        [gymHome, tr('Homepage')],
+        [gymOpeningHours, tr('Opening hours')],
+        [gymStrength, tr('Strength')],
+        [gymConditioning, tr('Conditioning')],
+        [gymCardio, tr('Cardio')],
+        [gymWeightManagement, tr('Weight management')],
+        [gymBmiCalculator, tr('BMI calculator')],
+        [gymTrainingDays, tr('Training days')],
+        [gymWeeklySplit, tr('Weekly split')],
+        [gymMembership, tr('Membership')],
+        [gymFeeEnquiry, tr('Fee enquiry')],
+        [gymTrialVisit, tr('Trial visit')],
       ]
   const [current, set] = useState(0)
   const [direction, setDirection] = useState<-1 | 0 | 1>(0)
@@ -357,7 +365,7 @@ export function CaseStudy({ project }: { project: Project }) {
                 {study
                   ? tr('A study plan, an AI tutor and a quiet place to focus, all in one workspace.')
                   : tr(
-                      'A gym website for Chakradharpur. Tour the training zones, check your BMI and try a short daily routine.',
+                      'Explore four training zones at Pro Fitness Gym in Chakradharpur, plan your week and book a trial on WhatsApp.',
                     )}
               </p>
               <a
@@ -378,11 +386,26 @@ export function CaseStudy({ project }: { project: Project }) {
                 {study ? tr('Open the book') : tr('Check your BMI')}
                 <ArrowRight size={17} />
               </a>
+              {!study && (
+                <a
+                  className="gym-site"
+                  href={profile.profitness}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tr('Visit website')} <ArrowUpRight size={17} />
+                </a>
+              )}
             </div>
             {study ? (
               <OutstandFilm />
             ) : (
-              <FilmPlayer src={powerhouseFilm} label="Powerhouse Fit X" height={1920} />
+              <FilmPlayer
+                src={profitnessFilm}
+                poster={profitnessPoster}
+                label={projects.profitness}
+                height={1920}
+              />
             )}
           </div>
         </div>
@@ -397,7 +420,7 @@ export function CaseStudy({ project }: { project: Project }) {
                   'When several exams overlap, choosing a topic can take up the time you had to revise. OUT-STAND brings the weekly plan, practice questions and timer together so students can move straight from planning to practice.',
                 )
               : tr(
-                  'People comparing gyms want to see the equipment and know the full price up front. I put the training zones and membership fees within reach on a phone, with an enquiry option close by.',
+                  'I designed the mobile tour around a first visit. Choose a training zone, build a weekly plan, then send the gym a WhatsApp message to ask about fees or arrange a trial.',
                 )}
           </p>
           <div className="stack">

@@ -31,10 +31,16 @@ export async function writePreview(...targets) {
       '.mp4': 'dataurl',
       '.svg': 'dataurl',
     },
-    define: { 'process.env.NODE_ENV': '"production"' },
+    define: {
+      'process.env.NODE_ENV': '"production"',
+      'import.meta.env.DEV': 'false',
+      'import.meta.env.VITE_TURNSTILE_SITE_KEY': '""',
+    },
   })
   const output = (ext) => bundle.outputFiles.find((f) => f.path.endsWith(ext)).text
+  const theme = await readFile(resolve(root, 'public/theme-init.js'), 'utf8')
   const html = template
+    .replace('<script src="/theme-init.js"></script>', () => inline(theme))
     .replace('</head>', () => '<style>' + output('.css') + '</style></head>')
     .replace(entry[0], () => inline(output('.js')))
   for (const filename of targets) {

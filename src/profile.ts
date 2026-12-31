@@ -8,10 +8,10 @@ export const profile = {
   instagram: 'https://instagram.com/__shantanu__shaw__.56',
   x: 'https://x.com/ShantanuShaw69',
   outstand: 'https://out-stand.vercel.app',
-  powerhouse: 'https://powerhouse-fit-x.netlify.app/',
+  profitness: 'https://profitness-foryou.netlify.app/',
   timeZone: 'Asia/Kolkata',
 }
-export const projects = { outstand: 'OUT-STAND', powerhouse: 'Powerhouse Fit X' }
+export const projects = { outstand: 'OUT-STAND', profitness: 'Pro Fitness Gym' }
 export type Project = keyof typeof projects
 
 export const CONTACT_SUBJECT_EVENT = 'ss-contact-subject'

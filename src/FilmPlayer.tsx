@@ -8,8 +8,8 @@ type Movie = HTMLVideoElement & {
 }
 const clock = (t: number) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
 
-type FilmProps = { src: string; label: string; height: 1350 | 1920 }
-export function FilmPlayer({ src, label, height }: FilmProps) {
+type FilmProps = { src: string; label: string; height: 1350 | 1920; poster?: string }
+export function FilmPlayer({ src, label, height, poster }: FilmProps) {
   const player = useRef<HTMLDivElement>(null)
   const video = useRef<Movie>(null)
   const wantsPlay = useRef(false)
@@ -88,6 +88,7 @@ export function FilmPlayer({ src, label, height }: FilmProps) {
       <div className="film" ref={player} role="group" aria-label={label + ' ' + tr('product video')}>
         <video
           src={src}
+          poster={poster}
           ref={video}
           width="1080"
           height={height}

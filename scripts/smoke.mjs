@@ -280,12 +280,12 @@ try {
   await page.waitForSelector('.binding[data-page="1"]')
   await click('.next')
   await verifyLightbox(page, {
-    total: 9,
+    total: 12,
     prevLabel: 'Homepage',
-    nextLabel: 'The club',
-    endLabel: 'Joining fee',
+    nextLabel: 'Opening hours',
+    endLabel: 'Trial visit',
   })
-  assert.equal(await page.locator('.powerhouse .film video[loop]').count(), 1)
+  assert.equal(await page.locator('.profitness .film video[loop]').count(), 1)
   await page.locator('#bmi-cm').fill('175')
   await page.locator('#bmi-kg').fill('70')
   await click('.bmi-submit')
@@ -293,7 +293,7 @@ try {
   assert.equal(await page.locator('.routine li').count(), 3)
   assert.equal(
     await page.locator('.bmi-visit').getAttribute('href'),
-    'https://powerhouse-fit-x.netlify.app/',
+    'https://profitness-foryou.netlify.app/',
   )
   await click('.case .line-link')
   await page.waitForSelector('.work-item')
@@ -401,7 +401,7 @@ try {
   ]) {
     await page.setViewportSize({ width, height })
     for (const [hash, selector] of [
-      ['#/powerhouse', '.case.powerhouse'],
+      ['#/profitness', '.case.profitness'],
       ['#/outstand', '.case.outstand'],
       ['#top', '.identity'],
     ]) {
@@ -446,7 +446,7 @@ try {
           'Nav overlaps tools at ' + width + 'px',
         )
       }
-      if (hash === '#/powerhouse' || hash === '#/outstand') {
+      if (hash === '#/profitness' || hash === '#/outstand') {
         await click(width === 390 ? '.gallery-hint' : '.gallery-open')
         const lb = page.locator('dialog.lightbox[open]')
         await lb.waitFor()

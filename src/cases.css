@@ -95,10 +95,10 @@ footer .eyebrow,
   --glow: #6270e5;
   --shade: #080c2d;
 }
-.powerhouse {
-  --accent: #ffd500;
-  --glow: #9b6c30;
-  --shade: #140e0f;
+.profitness {
+  --accent: #62e6c0;
+  --glow: #127462;
+  --shade: #041b19;
 }
 .product {
   position: relative;
@@ -116,10 +116,10 @@ footer .eyebrow,
     radial-gradient(ellipse at 50% 122%, rgb(98 112 229 / 0.88), transparent 72%),
     radial-gradient(circle at 82% 16%, rgb(135 156 255 / 0.24), transparent 44%), var(--shade);
 }
-.product.powerhouse {
+.product.profitness {
   background:
-    radial-gradient(ellipse at 50% 122%, rgb(155 108 48 / 0.88), transparent 70%),
-    radial-gradient(circle at 18% 18%, rgb(255 213 0 / 0.14), transparent 42%), var(--shade);
+    radial-gradient(ellipse at 50% 122%, rgb(18 116 98 / 0.88), transparent 70%),
+    radial-gradient(circle at 18% 18%, rgb(98 230 192 / 0.14), transparent 42%), var(--shade);
 }
 .product:after {
   content: '';
@@ -580,9 +580,9 @@ footer h2 {
   background:
     radial-gradient(ellipse at 50% 108%, rgb(98 112 229 / 0.34), transparent 62%), rgb(6 9 32 / 0.95);
 }
-.lightbox.powerhouse {
+.lightbox.profitness {
   background:
-    radial-gradient(ellipse at 50% 108%, rgb(155 108 48 / 0.32), transparent 62%), rgb(14 10 10 / 0.96);
+    radial-gradient(ellipse at 50% 108%, rgb(18 116 98 / 0.32), transparent 62%), rgb(4 20 19 / 0.96);
 }
 .lightbox::backdrop {
   background: rgb(5 8 18 / 0.84);

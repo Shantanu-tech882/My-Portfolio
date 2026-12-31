@@ -1,58 +1,64 @@
-.powerhouse .case-intro {
+.profitness .case-intro .pill {
+  margin-inline-end: 24px;
+}
+.gym-site {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #159679;
+}
+.gym-site:hover {
+  text-decoration-color: currentColor;
+}
+.profitness .case-intro {
   padding-block: clamp(18px, 2vw, 36px) clamp(42px, 5vw, 88px);
 }
 @media (min-width: 741px) {
-  .powerhouse .case-intro {
+  .profitness .case-intro {
     grid-template-columns: 1.1fr 1fr;
   }
-  .powerhouse .case-intro h1 {
+  .profitness .case-intro h1 {
     font-size: clamp(36px, 5.45vw, 104px);
   }
 }
-.powerhouse .film-shell:before {
+.profitness .film-shell:before {
   inset: -10% -8%;
-  background: radial-gradient(ellipse at center, #c6843170, #d3913228 44%, transparent 70%);
+  background: radial-gradient(ellipse at center, #12826770, #27b79328 44%, transparent 70%);
 }
-.powerhouse .film-shell:after {
+.profitness .film-shell:after {
   content: '';
   position: absolute;
   inset: 9% 0;
   z-index: -1;
   pointer-events: none;
-  background: repeating-linear-gradient(-42deg, #d9932e47 0 1px, transparent 1px 6px);
-  clip-path: polygon(
-    0 0,
-    35% 0,
-    50% 23%,
-    65% 0,
-    100% 0,
-    66% 50%,
-    100% 100%,
-    65% 100%,
-    50% 77%,
-    35% 100%,
-    0 100%,
-    34% 50%
-  );
+  background: repeating-linear-gradient(-60deg, #29b99b40 0 1px, transparent 1px 7px);
+  clip-path: polygon(0 25%, 100% 0, 100% 75%, 0 100%);
   mask-image: radial-gradient(ellipse, #000 22%, #000a 70%, transparent 98%);
 }
-.powerhouse .film {
+.profitness .film {
   width: min(100%, clamp(258px, calc(56.25svh - 164px), 426px));
   box-shadow:
-    0 26px 60px -20px #13090194,
-    0 0 0 1px #cfaf6842;
+    0 26px 60px -20px #03171494,
+    0 0 0 1px #65e2c242;
 }
-.powerhouse .film:fullscreen {
+.profitness .film:fullscreen {
   width: 100%;
   height: 100%;
 }
-.powerhouse .film-controls {
-  background: #121211;
+.profitness .film-controls {
+  background: #061f1c;
 }
-.powerhouse .film-controls input {
+.profitness .film-controls input {
   accent-color: var(--accent);
 }
-.powerhouse .film-controls button:hover {
+.profitness .film-controls button:hover {
   color: var(--accent);
 }
 .fitness-demo {
@@ -85,14 +91,14 @@
   width: min(100%, 544px);
   padding: clamp(24px, 3.3vw, 50px);
   background:
-    radial-gradient(ellipse at 94% 122%, #cb833246, transparent 62%),
-    linear-gradient(139deg, #1d1b19, #101012 60%, #1a1611);
+    radial-gradient(ellipse at 94% 122%, #11aa8746, transparent 62%),
+    linear-gradient(139deg, #10322e, #071c1a 60%, #09221e);
   color: #faf9f5;
   border-radius: 22px;
   isolation: isolate;
   box-shadow:
     inset 0 0 0 1px #ffffff1c,
-    0 26px 46px -30px #160c0166;
+    0 26px 46px -30px #04262366;
   scroll-margin-top: 20px;
 }
 .bmi-card:before {
@@ -102,7 +108,7 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: repeating-linear-gradient(-52deg, #ffe18412 0 1px, transparent 1px 8px);
+  background: repeating-linear-gradient(-52deg, #91ecd612 0 1px, transparent 1px 8px);
   mask-image: radial-gradient(ellipse at 100% 90%, #000, transparent 51%);
 }
 .fit-top,
@@ -163,7 +169,7 @@
   color: white;
 }
 .fit-switch button[aria-pressed='true'] {
-  color: #171303;
+  color: #031c16;
   background: var(--accent);
 }
 .measurements {
@@ -194,7 +200,7 @@
 }
 .fit-field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px #ffdc0024;
+  box-shadow: 0 0 0 2px #43e0b624;
 }
 .fit-field:has([aria-invalid='true']) {
   border-color: #ff9c82;
@@ -251,7 +257,7 @@
   padding: 10px 16px;
   border-radius: 99px;
   background: var(--accent);
-  color: #151305;
+  color: #031c16;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 15px;
@@ -262,7 +268,7 @@
   transition: transform 0.3s var(--timing);
 }
 .fit-action:hover {
-  background: #ffe768;
+  background: #98f5d9;
 }
 .bmi-submit:hover svg {
   transform: translateX(4px);
@@ -355,7 +361,7 @@
   left: 0;
   font-size: 12px;
   font-weight: 750;
-  color: #efd567;
+  color: #8bedd1;
 }
 .routine li b {
   font-size: 13px;
@@ -397,24 +403,24 @@
   }
 }
 @media (max-width: 740px) {
-  .powerhouse .case-start {
+  .profitness .case-start {
     padding-top: calc(var(--bar) + 16px);
   }
-  .powerhouse .case-intro {
+  .profitness .case-intro {
     padding-block: 24px 52px;
     gap: 28px;
   }
-  .powerhouse .case-intro h1 {
+  .profitness .case-intro h1 {
     margin-top: 16px;
     font-size: clamp(36px, 9vw, 64px);
   }
-  .powerhouse .case-intro p {
+  .profitness .case-intro p {
     margin-top: 12px;
   }
-  .powerhouse .case-intro .pill {
+  .profitness .case-intro .pill {
     margin-top: 20px;
   }
-  .powerhouse .film {
+  .profitness .film {
     width: min(100%, clamp(258px, 38svh, 362px));
   }
   .fitness-intro blockquote {
@@ -458,7 +464,7 @@
   }
 }
 @media (max-width: 350px) {
-  .powerhouse .case-start .container,
+  .profitness .case-start .container,
   .fitness-demo {
     width: calc(100% - 36px);
   }

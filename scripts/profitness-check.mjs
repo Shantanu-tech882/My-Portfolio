@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { empty, calculate, convert, routine } from '../src/fitness.ts'
 
-const gym = 'https://powerhouse-fit-x.netlify.app/'
-const url = process.env.PORTFOLIO_URL || new URL('../dist/Shantanu-Preview.html', import.meta.url).href
+const gym = 'https://profitness-foryou.netlify.app/'
+const url =
+  process.env.PORTFOLIO_URL || new URL('../studio/previews/Shantanu-Preview.html', import.meta.url).href
 const metric = { height: 'metric', weight: 'metric' }
 for (const [kg, display, category] of [
   ['73.99', '< 18.5', 'Underweight'],
@@ -76,6 +77,13 @@ async function link(selector) {
 }
 try {
   await p.goto(url + '#/powerhouse')
+  await p.waitForURL((address) => address.hash === '#/profitness')
+  await p.waitForSelector('.case.profitness')
+  assert.equal(await p.locator('.case-intro h1').innerText(), 'Pro Fitness Gym')
+  assert.equal(await p.locator('.gallery-choices button').count(), 12)
+  assert.equal(await p.locator('.gym-link').getAttribute('href'), gym)
+  assert.equal(await p.locator('.gym-site').getAttribute('href'), gym)
+  assert.ok(await video.getAttribute('poster'))
   await p.evaluate(() => document.fonts.ready)
   await p.waitForFunction(() => document.querySelector('.film video')?.currentTime > 0.01)
   assert.equal(await video.count(), 1)
@@ -191,7 +199,7 @@ try {
   assert.equal(await video.evaluate((v) => v.paused), true)
   assert.deepEqual(errors, [])
   console.log(
-    'Powerhouse passed. Loop, sound, fullscreen, viewport pause, reduced motion, 6 viewport sizes, BMI boundaries, both units, daily routines, links and reset.',
+    'Pro Fitness Gym passed. Loop, sound, fullscreen, viewport pause, reduced motion, 6 viewport sizes, BMI boundaries, both units, daily routines, links and reset.',
   )
 } finally {
   await browser.close()

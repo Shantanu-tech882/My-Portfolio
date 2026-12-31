@@ -81,7 +81,7 @@ try {
       'https://instagram.com/__shantanu__shaw__.56',
       'https://x.com/ShantanuShaw69',
       'https://out-stand.vercel.app/',
-      'https://powerhouse-fit-x.netlify.app/',
+      'https://profitness-foryou.netlify.app/',
     ],
   )
   for (const name of ['Shantanu-Shaw-Resume.pdf', 'Shantanu-Shaw-ATS.docx']) {

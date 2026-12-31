@@ -19,11 +19,11 @@ export const resume = {
       ],
     },
     {
-      id: 'powerhouse',
+      id: 'profitness',
       tech: 'HTML, CSS, JavaScript',
       bullets: [
         'Designed a mobile-friendly gym site with a training zone gallery and a weekly workout planner.',
-        'Built a calculator that shows visitors the full membership cost, including the joining fee.',
+        'Added a BMI calculator and WhatsApp enquiries for membership fees and trial visits.',
       ],
     },
   ],

@@ -104,7 +104,7 @@ try {
   for (const [path, selector, regexp] of [
     ['resume', '.cv-summary', /[\u0980-\u09FF]/],
     ['outstand', '.case-intro p', /[\u0980-\u09FF]/],
-    ['powerhouse', '#bmi-title', /আপনার/],
+    ['profitness', '#bmi-title', /আপনার/],
   ]) {
     await p.evaluate((hash) => (location.hash = '/' + hash), path)
     await p.waitForSelector(selector)
