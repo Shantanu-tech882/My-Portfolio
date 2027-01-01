@@ -20,16 +20,24 @@ try {
     pathToFileURL(resolve(scratch, 'render.mjs')).href
   )
   const template = await readFile('dist/index.html', 'utf8')
+  // Two Pages projects build main. Only verify the primary project's homepage.
+  const host = new URL(origin).hostname
+  const deployHost = process.env.CF_PAGES_URL && new URL(process.env.CF_PAGES_URL).hostname
+  const verifyPortfolio =
+    process.env.CF_PAGES_BRANCH === 'main' && (deployHost === host || deployHost?.endsWith(`.${host}`))
+  const verificationTag =
+    '<meta name="google-site-verification" content="SKrB1uDI9rm8Din3e81Pnkolq0ZqtbiNLQuAJPTfJ2g" />'
   const slot = '<div id="root"></div>'
   if (!template.includes(slot)) throw new Error('Cannot find the empty React root in dist/index.html')
   const locs = []
   for (const id of pageIds) {
     const { head, body, season } = render(id)
     const { path } = pages[id]
+    const verification = verifyPortfolio && path === '/' ? verificationTag : ''
     const html = template
       .replace(/<title>.*?<\/title>/, '')
       .replace(/<meta name="description"[^>]*>/, '')
-      .replace('</head>', () => head + '\n</head>')
+      .replace('</head>', () => head + verification + '\n</head>')
       .replace(slot, () => `<div id="root" data-page="${id}" data-season="${season}">${body}</div>`)
     const filename = resolve('dist', path === '/' ? 'index.html' : path.slice(1) + '.html')
     await mkdir(dirname(filename), { recursive: true })
