@@ -13,7 +13,9 @@ export function surface(w: number, h: number, read = false) {
 
 // The three paintings share one silhouette. The two negative spaces between
 // the legs and the space under the worktop remain part of the river.
-export const figure = new Path2D(`
+let silhouette: Path2D | undefined
+export function figure() {
+  return (silhouette ??= new Path2D(`
 M 1236 139 Q 1236 111 1269 98 Q 1312 63 1352 82 Q 1399 92 1392 146
 L 1378 204 Q 1384 227 1398 236 Q 1411 240 1424 248 Q 1477 260 1480 330
 L1485 375 C1517 346 1582 325 1576 353 C1509 481 1544 585 1480 613
@@ -33,12 +35,13 @@ M1293 406 L1313 406 L1309 391 Z
 M1136 465 Q1172 467 1209 475 Q1225 467 1321 483 L1324 474 L1337 471 L1331 459
 L1257 443 Q1257 464 1136 465 Z
 M1152 559 L1168 562 L1128 724 L1146 733 L1140 744 L1133 744 L1105 769
-L1098 748 L1095 747 L1098 736 L1149 582 Z`)
+L1098 748 L1095 747 L1098 736 L1149 582 Z`))
+}
 
 export function landscapeClip() {
   const outer = new Path2D()
   outer.rect(0, 0, W, H)
-  outer.addPath(figure)
+  outer.addPath(figure())
   return outer
 }
 

@@ -23,6 +23,9 @@ export function FilmPlayer({ src, label, height, poster }: FilmProps) {
 
   useEffect(() => {
     const element = video.current!
+    // Metadata can arrive before hydration on a direct visit.
+    if (Number.isFinite(element.duration)) setDuration(element.duration)
+    if (element.error) setFailed(true)
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let visible = false
     wantsPlay.current = !motion.matches

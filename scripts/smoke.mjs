@@ -35,7 +35,7 @@ if (!siteUrl) {
     try {
       const reqUrl = new URL(req.url || '/', 'http://127.0.0.1')
       const rel = decodeURIComponent(reqUrl.pathname).replace(/^\/+/, '')
-      const filePath = resolve(distDir, rel || 'index.html')
+      const filePath = resolve(distDir, !rel ? 'index.html' : extname(rel) ? rel : rel + '.html')
       if (filePath !== distIndex && !filePath.startsWith(distDir + sep)) {
         res.writeHead(403).end()
         return
@@ -82,7 +82,7 @@ if (!siteUrl) {
   siteUrl = `http://127.0.0.1:${server.address().port}/`
 }
 const browser = await chromium.launch({
-  channel: process.env.BROWSER_CHANNEL || 'chrome',
+  ...(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {channel: process.env.BROWSER_CHANNEL || 'chrome'}),
   headless: true,
 })
 async function dispatchSwipe(page, startX, startY, endX, endY, fingers = 1) {

@@ -39,7 +39,10 @@ export async function writePreview(...targets) {
   })
   const output = (ext) => bundle.outputFiles.find((f) => f.path.endsWith(ext)).text
   const theme = await readFile(resolve(root, 'public/theme-init.js'), 'utf8')
+  const icon = await readFile(resolve(root, 'public/favicon.svg'), 'utf8')
   const html = template
+    .replace('href="/favicon.svg"', () => 'href="data:image/svg+xml,' + encodeURIComponent(icon) + '"')
+    .replace(/<link rel="preload" as="font"[^>]*>/, '')
     .replace('<script src="/theme-init.js"></script>', () => inline(theme))
     .replace('</head>', () => '<style>' + output('.css') + '</style></head>')
     .replace(entry[0], () => inline(output('.js')))

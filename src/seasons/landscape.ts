@@ -221,7 +221,7 @@ export function createLandscape(
         y < shore ||
         x > W ||
         y > H ||
-        base.isPointInPath(figure, x, y, 'evenodd') ||
+        base.isPointInPath(figure(), x, y, 'evenodd') ||
         (y < 525 && x > 1540)
       )
         return

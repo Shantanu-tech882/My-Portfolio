@@ -134,6 +134,7 @@ export function StudyBook() {
             >
               <img
                 src={qr}
+                loading="lazy"
                 alt={tr('Scan to open OUT-STAND')}
                 width={444}
                 height={444}
@@ -156,6 +157,7 @@ export function StudyBook() {
               <span className="poster-window">
                 <img
                   src={poster}
+                  loading="lazy"
                   width="639"
                   height="876"
                   alt={tr('OUT-STAND study planner. I’ll start tomorrow, crossed out for tonight.')}

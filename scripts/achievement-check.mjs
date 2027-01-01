@@ -58,7 +58,7 @@ try {
   await p.waitForSelector('#achievement')
   await p.evaluate(() => document.fonts.ready)
   await p.waitForSelector('.waypoint[href="#achievement"][aria-current]')
-  for (const query of ['.waypoint', '#nav a:not([href="#/resume"])']) {
+  for (const query of ['.waypoint', '#nav a:not([href$="/resume"])']) {
     assert.deepEqual(
       await p.locator(query).evaluateAll((links) => links.map((a) => a.hash.slice(1))),
       stops,

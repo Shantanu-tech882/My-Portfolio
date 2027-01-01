@@ -157,16 +157,16 @@ try {
       }
     }
   }
-  await cv.locator('a[href="#top"]').click()
+  await cv.locator('a[href$="#top"]').click()
   await p.locator('.hero').waitFor()
   assert.equal(await p.locator('#about img').count(), 0)
   await p.locator('#about .line-link').click()
   await cv.waitFor()
   await p.setViewportSize({ width: 390, height: 844 })
-  await cv.locator('a[href="#top"]').tap()
+  await cv.locator('a[href$="#top"]').tap()
   await p.waitForSelector('.hero')
   await p.locator('button[aria-label="Menu"]').tap()
-  await p.locator('nav#nav a[href="#/resume"]').tap()
+  await p.locator('nav#nav a[href$="/resume"]').tap()
   await cv.waitFor()
   assert.equal(await p.locator('html').getAttribute('data-theme'), 'night')
   assert.deepEqual(errors, [])

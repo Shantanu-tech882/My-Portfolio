@@ -5,12 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -p tsconfig.json && vite build",
+    "build": "tsc -p tsconfig.json && vite build && node scripts/prerender.mjs",
     "build:portable": "npm run build && node scripts/portable.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "check": "tsc -p tsconfig.json",
     "test": "node scripts/smoke.mjs",
-    "format": "prettier --write src scripts"
+    "format": "prettier --write src scripts",
+    "test:seo": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.575.0",

@@ -65,8 +65,9 @@ export function localized(sourceText: string) {
 export function tr(sourceText: string) {
   return localized(sourceText) ?? sourceText
 }
+export const currentLanguage = () => state.code
 export function useTranslation() {
-  return useSyncExternalStore(subscribe, () => state)
+  return useSyncExternalStore(subscribe, () => state, () => state)
 }
 export function clearMessage() {
   notify({ ...lookup(state.code), phase: 'ready' })

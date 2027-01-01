@@ -77,7 +77,11 @@ async function link(selector) {
 }
 try {
   await p.goto(url + '#/powerhouse')
-  await p.waitForURL((address) => address.hash === '#/profitness')
+  await p.waitForURL((address) =>
+    address.protocol === 'file:'
+      ? address.hash === '#/profitness'
+      : address.pathname === '/projects/pro-fitness-gym',
+  )
   await p.waitForSelector('.case.profitness')
   assert.equal(await p.locator('.case-intro h1').innerText(), 'Pro Fitness Gym')
   assert.equal(await p.locator('.gallery-choices button').count(), 12)

@@ -1,3 +1,4 @@
+import { pageHref } from './navigation'
 import { tr, localized } from './language/runtime'
 import { useState } from 'react'
 import { ArrowUpRight, Plus, Mountain } from 'lucide-react'
@@ -22,7 +23,7 @@ function About() {
             <span className="period">.</span>
           </h2>
         )}
-        <a href="#/resume" className="line-link">
+        <a href={pageHref('resume')} className="line-link">
           {tr('View résumé')} <ArrowUpRight />
         </a>
         <Almanac />

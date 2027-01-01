@@ -87,6 +87,9 @@ function SocialFallback({ prefix }: { prefix: string }) {
 
 export function ContactForm({ dark }: { dark: boolean }) {
   const siteKey = getSiteKey()
+  // Static HTML stays inactive until the submit handler is attached.
+  const [interactive, setInteractive] = useState(false)
+  useEffect(() => setInteractive(true), [])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [subject, setSubject] = useState('')
@@ -286,7 +289,7 @@ export function ContactForm({ dark }: { dark: boolean }) {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+    <form method="post" action="/api/contact" className="contact-form" onSubmit={handleSubmit} noValidate>
       <div className="contact-row">
         <div className="contact-field">
           <label htmlFor="contact-name">{tr('Name')}</label>
@@ -404,7 +407,7 @@ export function ContactForm({ dark }: { dark: boolean }) {
         <button
           type="submit"
           className="pill primary contact-submit"
-          disabled={status === 'submitting' || !siteKey || widgetState === 'error'}
+          disabled={!interactive || status === 'submitting' || !siteKey || widgetState === 'error'}
         >
           {status === 'submitting' ? (
             <>

@@ -97,7 +97,7 @@ try {
     }
     console.log(width, 'passed both themes and motion settings')
   }
-  await p.locator('#work a[href="#/outstand"]').click()
+  await p.locator('#work a[href$="/outstand"]').click()
   await p.waitForSelector('.case.outstand .film')
   await p.goBack()
   await p.waitForSelector('.public-note')

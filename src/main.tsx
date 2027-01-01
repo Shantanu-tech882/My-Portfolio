@@ -1,6 +1,8 @@
-import { tr, localized, useTranslation, restore } from './language/runtime'
+import { tr, localized, useTranslation, restore, currentLanguage } from './language/runtime'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { createRoot } from 'react-dom/client'
+import { homeHref, pageHref, useRoute, readRoute, type Route } from './navigation'
+import { updateMetadata } from './pages'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import {
   ArrowDown,
   ArrowUp,
@@ -14,7 +16,7 @@ import {
   X,
   MapPin,
 } from 'lucide-react'
-import { goToContact, profile, projects, type Project } from './profile'
+import { goToContact, profile } from './profile'
 import { Home } from './Home'
 import { Resume } from './Resume'
 import { CaseStudy } from './CaseStudy'
@@ -30,7 +32,7 @@ import { InkMark, Ridge, ScrollCue } from './Landmarks'
 import './journey.css'
 import { SeasonPicker, Seasons } from './Seasons'
 import { PageWeather } from './PageWeather'
-import { useSeasons, type Calendar, type Season } from './seasons/calendar'
+import { useSeasons, seasonNow, savedSeason, type Calendar, type Season } from './seasons/calendar'
 import './achievement.css'
 import './resume.css'
 import { LanguagePicker } from './language/LanguagePicker'
@@ -63,7 +65,7 @@ function Signature() {
   return (
     <a
       className={'brand ' + (open ? 'unfold' : '')}
-      href="#top"
+      href={homeHref('top')}
       onPointerDown={(e) => {
         pointerType.current = e.pointerType
         if (e.pointerType !== 'mouse') {
@@ -127,7 +129,7 @@ function Header({
   toggleTheme,
   route,
   calendar,
-}: { route: string; calendar?: Calendar } & ThemeProps) {
+}: { route: Route; calendar?: Calendar } & ThemeProps) {
   const [menuOpen, setMenuOpen] = useState(false),
     [raised, setRaised] = useState(false)
   const ref = useRef<HTMLElement>(null)
@@ -170,11 +172,15 @@ function Header({
         <Signature />
         <nav id="nav" aria-label={tr('Main')} onClick={() => setMenuOpen(false)}>
           {Object.entries(homeSections).map(([id, label]) => (
-            <a key={id} href={'#' + id} className={id === 'top' ? 'mobile-only' : undefined}>
+            <a
+              key={id}
+              href={homeHref(id, route.page !== 'home')}
+              className={id === 'top' ? 'mobile-only' : undefined}
+            >
               {tr(label)}
             </a>
           ))}
-          <a className="mobile-only" href="#/resume">
+          <a className="mobile-only" href={pageHref('resume')}>
             {resume} <ArrowUpRight size={15} />
           </a>
         </nav>
@@ -191,7 +197,7 @@ function Header({
             {dark ? <Sun /> : <Moon />}
           </button>
           <LanguagePicker closeNav={() => setMenuOpen(false)} />
-          <a href="#/resume" className="resume-link pill secondary">
+          <a href={pageHref('resume')} className="resume-link pill secondary">
             {resume} <ArrowUpRight size={16} />
           </a>
           <button
@@ -238,8 +244,9 @@ function Clock() {
       minute: '2-digit',
       timeZone: profile.timeZone,
     }).format(new Date())
-  const [now, setNow] = useState(time)
+  const [now, setNow] = useState('')
   useEffect(() => {
+    setNow(time())
     const timer = setInterval(() => setNow(time()), 10000)
     return () => clearInterval(timer)
   }, [])
@@ -289,7 +296,13 @@ function ClassicHero({ dark, season }: { dark: boolean; season: Season }) {
   return (
     <section className="hero" aria-labelledby="name" data-season={classic ? undefined : season}>
       <div className={classic ? 'stage' : 'stage seasonal'}>
-        <img src={day} fetchPriority={dark ? 'low' : 'high'} width="1672" height="941" alt="" />
+        <img
+          src={day}
+          fetchPriority={dark ? 'low' : 'high'}
+          width="1672"
+          height="941"
+          alt="Shantanu working at a desk beside a mountain lake"
+        />
         <img
           className="night"
           src={night}
@@ -369,7 +382,9 @@ function Footer({ dark }: { dark: boolean }) {
         <ContactForm dark={dark} />
         <InkMark />
         <div className="endline">
-          <span data-ink="610">© {new Date().getFullYear()} Shantanu Shaw</span>
+          <span data-ink="610" suppressHydrationWarning>
+            © {new Date().getFullYear()} Shantanu Shaw
+          </span>
           <Socials />
           <a href="#top">
             <span data-ink="685">{tr('Back to top')}</span> <ArrowUp size={15} />
@@ -396,15 +411,14 @@ function saveTheme(value: 'day' | 'night') {
 }
 
 // The same choice applies to Vite, production and the double-clickable HTML.
-const classic = new URLSearchParams(location.search).get('hero') === 'classic'
-// Keep previously shared gym links working without adding a history entry.
-const current = () =>
-  location.hash === '#/powerhouse' ? '/profitness' : location.hash.slice(1) || 'top'
-function App() {
+const classic =
+  typeof location !== 'undefined' && new URLSearchParams(location.search).get('hero') === 'classic'
+
+export function App({ initial }: { initial: Route }) {
   const calendar = useSeasons()
   const [dark, mode] = useState(() => readTheme() === 'night')
-  const [route, setRoute] = useState(current)
-  const page = route.startsWith('/') ? route.slice(1) : ''
+  const route = useRoute(initial)
+  const { page, anchor } = route
   const theme = { dark, toggleTheme: () => mode((v) => !v) }
   const locale = useTranslation()
   useLayoutEffect(() => {
@@ -418,33 +432,26 @@ function App() {
       ?.setAttribute('content', dark ? '#041223' : '#faf7f1')
     saveTheme(dark ? 'night' : 'day')
   }, [dark])
-  useEffect(() => {
-    const change = () => setRoute(current())
-    window.addEventListener('hashchange', change)
-    return () => window.removeEventListener('hashchange', change)
-  }, [])
   const last = useRef<string | null>(null)
   useLayoutEffect(() => {
-    if (page === 'profitness' && location.hash === '#/powerhouse') {
-      history.replaceState(history.state, '', '#/profitness')
+    updateMetadata(page)
+    if (locale.code !== 'en') {
+      if (page === 'resume') document.title = tr('Résumé') + ' — Shantanu Shaw'
+      if (page === 'home') document.title = 'Shantanu Shaw — ' + tr('Full-Stack & Creative Developer')
     }
-    const title = page === 'resume' ? tr('Résumé') : projects[page as Project]
-    document.title = title
-      ? title + ' — Shantanu Shaw'
-      : 'Shantanu Shaw — ' + tr('Full-Stack & Creative Developer')
   }, [page, locale])
   useLayoutEffect(() => {
     const oldPage = last.current
     last.current = page
-    const target = document.getElementById(route)
-    if (oldPage !== page || page) {
+    const target = document.getElementById(anchor || 'top')
+    if (oldPage !== page) {
       window.scrollTo({ top: 0, behavior: 'instant' })
       if (oldPage !== null) document.getElementById('content')?.focus({ preventScroll: true })
       target?.scrollIntoView({ behavior: 'instant' })
-      if (oldPage === 'resume' && route === 'contact')
+      if (oldPage === 'resume' && anchor === 'contact')
         document.getElementById('contact-name')?.focus({ preventScroll: true })
     } else target?.scrollIntoView()
-  }, [page, route])
+  }, [page, anchor])
   return (
     <>
       <div id="top" />
@@ -458,7 +465,7 @@ function App() {
       >
         {tr('Skip to content')}
       </a>
-      <Header {...theme} route={route} calendar={!classic && !page ? calendar : undefined} />
+      <Header {...theme} route={route} calendar={!classic && page === 'home' ? calendar : undefined} />
       <main tabIndex={-1} id="content">
         {page === 'resume' ? (
           <Resume />
@@ -472,7 +479,7 @@ function App() {
         )}
       </main>
       {!classic && page !== 'resume' && (
-        <PageWeather season={calendar.season} dark={dark} page={page} />
+        <PageWeather season={calendar.season} dark={dark} page={page === 'home' ? '' : page} />
       )}
       {page !== 'resume' && <Footer key={'contact-' + locale.code + page} dark={dark} />}
       {page !== 'resume' && !classic && (
@@ -481,5 +488,19 @@ function App() {
     </>
   )
 }
-restore()
-createRoot(document.getElementById('root')!).render(<App />)
+// Hydrate the pre-rendered view when it matches the visitor's preferences.
+// A saved theme, language, season or legacy deep link can require a different tree.
+if (typeof document !== 'undefined') {
+  restore()
+  const root = document.getElementById('root')!
+  const initial = readRoute()
+  const app = <App initial={initial} />
+  const canHydrate =
+    root.dataset.page === initial.page &&
+    !classic &&
+    readTheme() !== 'night' &&
+    currentLanguage() === 'en' &&
+    (initial.page !== 'home' || (root.dataset.season === seasonNow() && savedSeason() === 'auto'))
+  if (canHydrate) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+}

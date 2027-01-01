@@ -5,7 +5,7 @@ export type Season = (typeof seasons)[number]
 export type Choice = Season | 'auto'
 export const seasonNow = (date = new Date()) => seasons[Math.floor(((date.getMonth() + 1) % 12) / 3)]
 
-function restore(): Choice {
+export function savedSeason(): Choice {
   try {
     const saved = localStorage.getItem('ss-season')
     return seasons.find((s) => s === saved) ?? 'auto'
@@ -15,7 +15,7 @@ function restore(): Choice {
 }
 
 export function useSeasons() {
-  const [choice, choose] = useState<Choice>(restore)
+  const [choice, choose] = useState<Choice>(savedSeason)
   const [automatic, set] = useState(seasonNow)
   useEffect(() => {
     try {

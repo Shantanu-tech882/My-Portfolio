@@ -1,3 +1,4 @@
+import { homeHref } from './navigation'
 import { tr } from './language/runtime'
 import { ArrowLeft, ArrowUpRight, Download, FileText, MapPin, Printer } from 'lucide-react'
 import { profile, projects } from './profile'
@@ -36,7 +37,7 @@ function Entries({ rows }: { rows: ReadonlyArray<readonly [string, string]> }) {
 function ResumeActions() {
   return (
     <div className="cv-actions">
-      <a className="line-link" href="#top">
+      <a className="line-link" href={homeHref('top')}>
         <ArrowLeft aria-hidden="true" /> {tr('Portfolio')}
       </a>
       <div className="cv-formats">
@@ -88,7 +89,7 @@ function ResumeHeading() {
       </div>
       <div className="cv-connect">
         <div className="cv-details">
-          <a href="#contact" aria-label={tr('Write to Shantanu')}>
+          <a href={homeHref('contact')} aria-label={tr('Write to Shantanu')}>
             {logos.Mail}
             <span>{tr('Write to Shantanu')}</span>
           </a>

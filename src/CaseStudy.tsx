@@ -1,3 +1,4 @@
+import { pageHref, homeHref } from './navigation'
 import { tr } from './language/runtime'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TouchEvent as ReactTouchEvent } from 'react'
@@ -66,7 +67,7 @@ export function Work() {
       </h2>
       <div className="work-grid">
         {(['outstand', 'profitness'] as const).map((id) => (
-          <a href={'#/' + id} className="work-item" key={id}>
+          <a href={pageHref(id)} className="work-item" key={id}>
             <Product project={id} />
             <div className="work-line">
               <div>
@@ -353,7 +354,7 @@ export function CaseStudy({ project }: { project: Project }) {
     <article className={'case ' + project}>
       <div className="case-start">
         <div className="container">
-          <a className="line-link" href="#work">
+          <a className="line-link" href={homeHref('work')}>
             <ArrowLeft />
             {tr('All work')}
           </a>
@@ -469,7 +470,8 @@ export function CaseStudy({ project }: { project: Project }) {
               <img
                 key={gallery[current][0]}
                 src={gallery[current][0]}
-                alt=""
+                alt={projects[project] + ' — ' + activeLabel}
+                loading="lazy"
                 width={size.width}
                 height={size.height}
                 decoding="sync"
@@ -508,7 +510,7 @@ export function CaseStudy({ project }: { project: Project }) {
         />
       )}
       {study ? <StudyBook /> : <FitnessDemo />}
-      <a className="container next" href={'#/' + other}>
+      <a className="container next" href={pageHref(other)}>
         <div className="eyebrow">{tr('Next project')}</div>
         <h3 lang="en">
           {projects[other]} <ArrowUpRight />

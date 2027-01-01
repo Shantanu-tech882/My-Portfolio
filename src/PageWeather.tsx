@@ -280,7 +280,7 @@ function field(p: Pen, mask: ReturnType<typeof readingMask>) {
         p.scale(b.width / W, b.height / H)
         p.globalCompositeOperation = 'destination-out'
         p.fillStyle = 'black'
-        p.fill(figure, 'evenodd')
+        p.fill(figure(), 'evenodd')
         p.restore()
       }
     }

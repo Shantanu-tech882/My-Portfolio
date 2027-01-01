@@ -609,3 +609,27 @@ em {
     max-width: 38vw;
   }
 }
+
+.plain-nav {
+  padding: 2rem var(--gutter);
+}
+.plain-nav a {
+  display: inline-block;
+  margin-inline-end: 1.25rem;
+  text-decoration: underline;
+}
+@media (scripting: none) {
+  .contact-form,
+  .header .tools,
+  .journey,
+  .stage button,
+  .beyond button,
+  .trail-invite,
+  .film-controls,
+  .bmi-card,
+  .gallery-choices,
+  .book-nav,
+  .cv-formats button {
+    display: none;
+  }
+}
